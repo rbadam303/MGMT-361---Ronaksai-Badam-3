@@ -3,368 +3,468 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini-Project 3 & Session 10: Advanced AI Finance</title>
+    <title>AI Capital Budgeting Analyst | Session 10</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for Visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        :root {
-            --primary-color: #0f172a; /* Dark Navy */
-            --accent-color: #2563eb; /* Royal Blue */
-            --success-color: #166534; /* Green */
-            --danger-color: #991b1b; /* Red */
-            --bg-color: #f8fafc;
-            --text-color: #334155;
-            --card-bg: #ffffff;
-        }
-
-        body {
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            line-height: 1.6;
-            color: var(--text-color);
-            background-color: var(--bg-color);
-            margin: 0;
-            padding: 0;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        header {
-            background-color: var(--primary-color);
-            color: white;
-            padding: 40px 20px;
-            text-align: center;
-            border-bottom: 5px solid var(--accent-color);
-        }
-
-        h1 { margin: 0; font-size: 2.5rem; }
-        h2 { color: var(--primary-color); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 40px; }
-        h3 { color: var(--accent-color); margin-top: 30px; }
-        h4 { color: #475569; font-weight: 600; margin-bottom: 5px; }
-
-        .card {
-            background: var(--card-bg);
-            border-radius: 8px;
-            padding: 25px;
-            margin-bottom: 20px;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-            border: 1px solid #e2e8f0;
-        }
-
-        .highlight-box {
-            background-color: #eff6ff;
-            border-left: 4px solid var(--accent-color);
-            padding: 15px;
-            margin: 15px 0;
-        }
-
-        /* Timeline and Code Styling */
-        pre, code {
-            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
-            background-color: #1e293b;
-            color: #e2e8f0;
-            padding: 15px;
-            border-radius: 6px;
-            overflow-x: auto;
-            font-size: 0.9rem;
-        }
-
-        /* Prompt Engineering Comparison Styles */
-        .prompt-comparison {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-        }
-        
-        @media(min-width: 768px) {
-            .prompt-comparison { grid-template-columns: 1fr 1fr; }
-        }
-
-        .good-prompt {
-            border: 2px solid #bbf7d0;
-            background-color: #f0fdf4;
-            padding: 15px;
-            border-radius: 6px;
-        }
-        .good-prompt h4 { color: var(--success-color); }
-
-        .bad-prompt {
-            border: 2px solid #fecaca;
-            background-color: #fef2f2;
-            padding: 15px;
-            border-radius: 6px;
-        }
-        .bad-prompt h4 { color: var(--danger-color); }
-
-        ul, ol { padding-left: 20px; }
-        li { margin-bottom: 8px; }
-
-        .nav-toc {
-            background: #fff;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            border: 1px solid #cbd5e1;
-        }
-        .nav-toc summary { font-weight: bold; cursor: pointer; color: var(--primary-color); }
-        
-        .tag {
-            display: inline-block;
-            background: #e2e8f0;
-            padding: 2px 8px;
-            border-radius: 4px;
-            font-size: 0.8rem;
-            font-weight: bold;
-            color: #475569;
-        }
-        
-        .image-placeholder {
-            background-color: #e0e7ff;
-            border: 1px dashed var(--accent-color);
-            color: var(--accent-color);
-            padding: 10px;
-            text-align: center;
-            margin: 10px 0;
-            font-style: italic;
-            font-size: 0.9em;
-        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .glass-panel { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+        .loading-spinner { border-top-color: #3b82f6; -webkit-animation: spinner 1.5s linear infinite; animation: spinner 1.5s linear infinite; }
+        @-webkit-keyframes spinner { 0% { -webkit-transform: rotate(0deg); } 100% { -webkit-transform: rotate(360deg); } }
+        @keyframes spinner { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     </style>
 </head>
-<body>
+<body class="text-slate-800">
 
-<header>
-    <div class="container">
-        <h1>Advanced AI Finance & Capital Budgeting</h1>
-        <p>Mini-Project 3 | Session 10</p>
-    </div>
-</header>
-
-<div class="container">
-
-    <details class="nav-toc" open>
-        <summary>Table of Contents</summary>
-        <ol>
-            <li><a href="#mini-project">Mini-Project 3: Build an Advanced AI Finance Tool</a></li>
-            <li><a href="#driver-loops">DRIVER Loops for AI Integration</a></li>
-            <li><a href="#session-10">Session 10: Capital Budgeting & Investment Decisions</a></li>
-            <li><a href="#npv-concepts">Foundational Concepts: NPV & Cash Flows</a></li>
-            <li><a href="#driver-coaching">The Coaching: ChargePoint Case Study</a></li>
-            <li><a href="#starbucks-assignment">Assignment: Starbucks Cost of Capital Analysis</a></li>
-        </ol>
-    </details>
-
-    <section id="mini-project">
-        <h2>Mini-Project 3: Build an Advanced AI Finance Tool</h2>
-        <div class="card">
-            <p><strong>The Assignment:</strong> Build a more advanced AI finance tool using n8n or another platform of your choice. It should analyze, explain, and/or advise on financial decisions—using AI as the brain.</p>
-            <ul>
-                <li><strong>Timeline:</strong> One week from Session 10</li>
-                <li><strong>Submission:</strong> Video demo showing workflow (nodes, prompts, logic) and the tool in action.</li>
-                <li><strong>Note:</strong> Keep API keys private.</li>
-            </ul>
-
-            <div class="highlight-box">
-                <strong>What Makes This Different?</strong><br>
-                Your previous tools did calculations. This tool should:<br>
-                1. Understand context<br>
-                2. Explain complex concepts<br>
-                3. Provide personalized insights<br>
-                4. Answer "why" not just "what"
+    <!-- Top Navigation -->
+    <nav class="bg-slate-900 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center">
+                    <i class="fa-solid fa-robot text-blue-400 text-2xl mr-3"></i>
+                    <span class="font-bold text-xl tracking-tight">CapBudget <span class="text-blue-400">AI</span></span>
+                </div>
+                <div class="text-sm text-slate-400">Session 10: Investment Decisions</div>
             </div>
         </div>
-    </section>
+    </nav>
 
-    <section id="driver-loops">
-        <h2>DRIVER Loops for AI Integration</h2>
-        <p>Use the DRIVER framework to structure your AI development.</p>
-
-        <div class="card">
-            <h3>Loop 1: Basic AI Integration</h3>
-            <ul>
-                <li><strong>D - Discover:</strong> What financial decision needs explanation? (e.g., Risk assessment, jargon translation).</li>
-                <li><strong>R - Reason:</strong> How can AI make this smarter? (Natural language input, contextual analysis).</li>
-                <li><strong>I - Implement:</strong> Connect AI (OpenAI, Claude, Gemini) using n8n or Python. Include capabilities like:
-                    <ul>
-                        <li>External data via API calls.</li>
-                        <li>Multi-step reasoning.</li>
-                        <li>Structured outputs (JSON).</li>
-                        <li>Guardrails to prevent bad advice.</li>
-                    </ul>
-                </li>
-                <li><strong>V - Verify:</strong> Test with real scenarios. Check for hallucinations.</li>
-                <li><strong>E - Evolve:</strong> How can it be more useful?</li>
-                <li><strong>R - Reflect:</strong> What’s different about building with AI?</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>Loop 2: Make It Trustworthy</h3>
-            <ul>
-                <li>Add sources/explanations for AI advice.</li>
-                <li>Build in sanity checks.</li>
-                <li>Handle edge cases gracefully.</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>Examples & Technical Skills</h3>
-            <p><strong>Ideas:</strong> Earnings Call Translator, Financial Health Advisor, "What would Buffett do?" Bot.</p>
-            <p><strong>New Skills to Master:</strong> API integration, Prompt engineering, JSON structured outputs, RAG (Retrieval-Augmented Generation).</p>
-        </div>
-    </section>
-
-    <section id="session-10">
-        <h2>Session 10: Capital Budgeting & Investment Decisions</h2>
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         
-        <div class="card">
-            <h3>The Financial Hook: The Billion-Dollar Decision</h3>
-            <p>You’re on Apple’s capital allocation committee. The decision: build a $2 billion advanced semiconductor facility in Texas.</p>
-            
-            <div class="image-placeholder"></div>
-            
-            <h4>Project Projections</h4>
-            <ul>
-                <li><strong>Investment:</strong> -$2B today</li>
-                <li><strong>Years 1-3:</strong> $500M annual operating cash flows (ramp-up)</li>
-                <li><strong>Years 4-8:</strong> $800M annual operating cash flows (production)</li>
-                <li><strong>Year 10:</strong> $200M facility sale value</li>
-                <li><strong>WACC:</strong> 8.5%</li>
-            </ul>
-
-            <pre>
-Timeline Visualization:
-Investment: -$2B -----> $500M -----> $500M -----> $800M -----> ... -----> $500M
-Today             Year 1      Year 2      Year 4              Year 10
-    |               |           |           |                   |
-    |<------------- Present Value Analysis ------------------>|
-            </pre>
-            <div class="image-placeholder"></div>
-        </div>
-
-        <h3>AI Learning Support: Capital Budgeting Integration</h3>
-        <p>Compare these two approaches to asking AI for help.</p>
-        
-        <div class="prompt-comparison">
-            <div class="good-prompt">
-                <h4>✅ Grade A: Professional Prompt</h4>
-                <p>“I’m studying capital budgeting as the culmination of financial analysis: TVM provides the present value mechanics, WACC gives the market-based discount rate... I want to explore the practical challenges: How do corporate finance teams handle estimation uncertainty in long-term cash flows? What systematic approaches do they use to validate their assumptions?”</p>
-                <span class="tag">Framework synthesis</span> <span class="tag">Value creation focus</span>
+        <!-- Header & Controls -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
+            <div>
+                <h1 class="text-3xl font-bold text-slate-900">Capital Budgeting Analysis</h1>
+                <p class="text-slate-600 mt-1">Evaluate projects using NPV, IRR, and AI-driven strategic reasoning.</p>
             </div>
-            <div class="bad-prompt">
-                <h4>💀 Grade D: Weak Prompt</h4>
-                <p>“What is capital budgeting and how do you calculate NPV?”</p>
-                <br>
-                <p><em>Why this fails:</em> No integration thinking, mechanical focus, basic inquiry level.</p>
+            <div class="flex gap-3">
+                <button onclick="loadDemoData('chargepoint')" class="px-4 py-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 text-sm font-medium transition shadow-sm">
+                    <i class="fa-solid fa-bolt text-yellow-500 mr-2"></i> Load "ChargePoint"
+                </button>
+                <button onclick="loadDemoData('starbucks')" class="px-4 py-2 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 text-sm font-medium transition shadow-sm">
+                    <i class="fa-solid fa-mug-hot text-green-600 mr-2"></i> Load "Starbucks"
+                </button>
             </div>
         </div>
-    </section>
 
-    <section id="npv-concepts">
-        <h2>Foundational Concepts & Formulas</h2>
-        
-        <div class="card">
-            <h3>Net Present Value (NPV) Principle</h3>
-            <p>Accept projects where the present value of cash inflows exceeds the present value of cash outflows. This creates shareholder value.</p>
-            <div class="image-placeholder"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
             
-            <h4>Decision Rules:</h4>
-            <ul>
-                <li><strong>NPV > 0:</strong> Accept (Creates value)</li>
-                <li><strong>NPV < 0:</strong> Reject (Destroys value)</li>
-                <li><strong>NPV = 0:</strong> Indifferent</li>
-            </ul>
+            <!-- LEFT COLUMN: INPUTS -->
+            <div class="lg:col-span-4 space-y-6">
+                
+                <!-- Financial Parameters -->
+                <div class="glass-panel rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-lg font-semibold mb-4 flex items-center"><i class="fa-solid fa-sliders mr-2 text-blue-600"></i> Project Parameters</h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Initial Investment ($)</label>
+                            <input type="number" id="initialInvestment" value="50000" class="w-full rounded-lg border-slate-300 border p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Discount Rate / WACC (%)</label>
+                            <div class="relative">
+                                <input type="number" id="wacc" value="10" step="0.1" class="w-full rounded-lg border-slate-300 border p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                                <span class="absolute right-3 top-2 text-slate-400">%</span>
+                            </div>
+                        </div>
 
-            <h4>Key Formulas</h4>
-            <p><strong>Operating Cash Flow:</strong> (Revenue - Costs) × (1 - Tax Rate) + (Depreciation × Tax Rate)</p>
-        </div>
-    </section>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Project Term (Years)</label>
+                            <input type="number" id="years" value="5" min="1" max="20" onchange="generateCashFlowInputs()" class="w-full rounded-lg border-slate-300 border p-2 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition">
+                        </div>
+                    </div>
+                </div>
 
-    <section id="driver-coaching">
-        <h2>The Coaching: DRIVER Learning Guide</h2>
-        <p><strong>Case Scenario:</strong> ChargePoint Corp evaluates a $50M EV charging network expansion.</p>
-        <div class="image-placeholder">
+                <!-- Cash Flows -->
+                <div class="glass-panel rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-lg font-semibold mb-4 flex items-center"><i class="fa-solid fa-money-bill-trend-up mr-2 text-green-600"></i> Cash Flows</h2>
+                    <div id="cashFlowsContainer" class="space-y-3 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
+                        <!-- Generated via JS -->
+                    </div>
+                </div>
 
-[Image of electric vehicle charging station infrastructure]
-</div>
+                <!-- Strategic Context -->
+                <div class="glass-panel rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h2 class="text-lg font-semibold mb-4 flex items-center"><i class="fa-solid fa-lightbulb mr-2 text-yellow-500"></i> Strategic Context</h2>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Describe the strategic value & risks:</label>
+                    <textarea id="projectContext" rows="4" class="w-full rounded-lg border-slate-300 border p-2 focus:ring-2 focus:ring-blue-500 text-sm" placeholder="e.g. This project builds a new factory in Texas to reduce supply chain dependency..."></textarea>
+                </div>
 
-        <div class="card">
-            <h3>D - Discover</h3>
-            <p><strong>Goal:</strong> Structure comprehensive capital budgeting analysis. Understand components: equipment, working capital, operating flows, tax effects, terminal value.</p>
-        </div>
+                <!-- Webhook Configuration -->
+                <div class="glass-panel rounded-xl shadow-sm border border-slate-200 p-6 bg-slate-50">
+                    <div class="flex items-center justify-between mb-2">
+                        <h2 class="text-sm font-semibold text-slate-700">AI Connection (n8n)</h2>
+                        <div class="flex items-center">
+                            <input type="checkbox" id="demoMode" class="mr-2" checked onchange="toggleDemoMode()">
+                            <label for="demoMode" class="text-xs text-slate-500 cursor-pointer">Demo / Simulation Mode</label>
+                        </div>
+                    </div>
+                    <input type="text" id="webhookUrl" class="w-full rounded-lg border-slate-300 border p-2 text-xs mb-2 disabled:bg-slate-100 disabled:text-slate-400" placeholder="Paste your n8n Webhook URL here..." disabled>
+                    <p class="text-xs text-slate-500">Uncheck 'Demo Mode' to use your real n8n backend.</p>
+                </div>
 
-        <div class="card">
-            <h3>I - Implement (Python Code)</h3>
-            <p>Use this logic to build your calculator. Do not just copy-paste; understand the flow.</p>
-            <pre><code>
-# Basic NPV calculation for ChargePoint charging network
-initial_equipment = 50000000  # $50M charging stations
-working_capital = 3000000     # $3M additional inventory
-wacc = 0.11                   # 11% cost of capital
-salvage_value = 5000000       # $5M equipment salvage value
+                <button onclick="analyzeProject()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:shadow-xl transition transform hover:-translate-y-0.5 flex justify-center items-center">
+                    <i class="fa-solid fa-microchip mr-2"></i> Run Analysis
+                </button>
 
-# Cash flow projections
-cash_flows_1_2 = 8000000     # Years 1-2: Network building
-cash_flows_3_7 = 15000000    # Years 3-7: Mature operations
-cash_flows_8_10 = 12000000   # Years 8-10: Declining
+            </div>
 
-# Year 0: Initial investment
-total_initial_investment = initial_equipment + working_capital
-npv = -total_initial_investment
+            <!-- RIGHT COLUMN: OUTPUTS -->
+            <div class="lg:col-span-8 space-y-6">
+                
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 relative overflow-hidden">
+                        <div class="absolute right-0 top-0 p-4 opacity-10"><i class="fa-solid fa-scale-balanced text-6xl"></i></div>
+                        <p class="text-sm font-medium text-slate-500 uppercase">Net Present Value</p>
+                        <h3 id="displayNPV" class="text-3xl font-bold text-slate-900 mt-1">--</h3>
+                        <p id="npvVerdict" class="text-xs font-semibold mt-2 inline-block px-2 py-1 rounded bg-slate-100 text-slate-500">Pending</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 relative overflow-hidden">
+                         <div class="absolute right-0 top-0 p-4 opacity-10"><i class="fa-solid fa-percent text-6xl"></i></div>
+                        <p class="text-sm font-medium text-slate-500 uppercase">Internal Rate of Return</p>
+                        <h3 id="displayIRR" class="text-3xl font-bold text-slate-900 mt-1">--</h3>
+                        <p class="text-xs text-slate-400 mt-2">Hurdle Rate: <span id="displayWACC">--</span>%</p>
+                    </div>
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 relative overflow-hidden">
+                         <div class="absolute right-0 top-0 p-4 opacity-10"><i class="fa-solid fa-clock-rotate-left text-6xl"></i></div>
+                        <p class="text-sm font-medium text-slate-500 uppercase">Payback Period</p>
+                        <h3 id="displayPayback" class="text-3xl font-bold text-slate-900 mt-1">--</h3>
+                        <p class="text-xs text-slate-400 mt-2">Years to recover investment</p>
+                    </div>
+                </div>
 
-# Calculate PV for each year (Simplified Loop Logic)
-# Years 1-2
-for year in range(1, 3):
-    npv += cash_flows_1_2 / (1 + wacc) ** year
+                <!-- Visualization -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                    <h3 class="text-lg font-semibold text-slate-800 mb-4">Cash Flow & Cumulative Value</h3>
+                    <div class="h-64">
+                        <canvas id="financialChart"></canvas>
+                    </div>
+                </div>
 
-# Years 3-7
-for year in range(3, 8):
-    npv += cash_flows_3_7 / (1 + wacc) ** year
+                <!-- AI Analysis Output -->
+                <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 border-t-4 border-t-blue-500">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-semibold text-slate-800 flex items-center">
+                            <i class="fa-solid fa-brain text-blue-500 mr-2"></i> AI Analyst Reasoning
+                        </h3>
+                        <span id="aiStatus" class="text-xs font-medium text-slate-400">Ready</span>
+                    </div>
+                    
+                    <div id="loading" class="hidden flex flex-col items-center justify-center py-12">
+                        <div class="loading-spinner ease-linear rounded-full border-4 border-t-4 border-gray-200 h-10 w-10 mb-3"></div>
+                        <p class="text-sm text-slate-500">Consulting AI Model (via n8n)...</p>
+                    </div>
 
-# Years 8-10 (Review full code for terminal value logic)
-# ...
+                    <div id="aiOutput" class="prose prose-sm max-w-none text-slate-600 hidden">
+                        <!-- AI content will be injected here -->
+                    </div>
+                    
+                    <div id="placeholderText" class="text-center py-12 text-slate-400 bg-slate-50 rounded-lg border border-dashed border-slate-200">
+                        <i class="fa-regular fa-comment-dots text-4xl mb-3 opacity-50"></i>
+                        <p>Run analysis to generate strategic insights, risk assessment, and recommendations.</p>
+                    </div>
+                </div>
 
-print(f"Net Present Value: ${npv:,.0f}")
-            </code></pre>
-        </div>
-        
-        <div class="highlight-box">
-            <strong>Reflection:</strong> Why might a project with positive accounting profits still have a negative NPV? (Consider the cost of capital/WACC).
-        </div>
-    </section>
-
-    <section id="starbucks-assignment">
-        <h2>Assignment: Starbucks Cost of Capital Analysis</h2>
-        <div class="card">
-            <h3>Assignment Overview</h3>
-            <p>Evaluate Starbucks’ proposed flagship roastery using the DRIVER framework.</p>
-            <div class="image-placeholder"></div>
-            
-            <h4>Project Parameters</h4>
-            <ul>
-                <li><strong>Initial Investment:</strong> $12 million (depreciated straight-line over 10 years).</li>
-                <li><strong>WACC:</strong> 8.5% (Hurdle Rate).</li>
-                <li><strong>Revenues:</strong> $8M (Year 1), $11M (Years 2-5), $9M (Years 6-10).</li>
-                <li><strong>Costs:</strong> COGS 40%, Labor $2.5M, Rent $0.8M.</li>
-                <li><strong>Terminal Value:</strong> $3 million at Year 10.</li>
-            </ul>
-
-            <h4>Deliverables (Total: 100 Points)</h4>
-            <ol>
-                <li><strong>Financial Accuracy (50 pts):</strong> Correct WACC application, operating cash flows, tax shields.</li>
-                <li><strong>Technical Implementation (10 pts):</strong> Reproducible Python code.</li>
-                <li><strong>Integration (20 pts):</strong> Scenario charts and sensitivity analysis.</li>
-                <li><strong>DRIVER Framework (10 pts):</strong> Evidence of Define & Discover before implementation.</li>
-                <li><strong>Communication (10 pts):</strong> Professional video presentation.</li>
-            </ol>
-            
-            <div class="highlight-box" style="background-color: #fff1f2; border-left-color: #be123c;">
-                <strong>Critical Gate:</strong> Missing "Define & Discover" documentation before implementation results in zero credit.
             </div>
         </div>
-    </section>
+    </main>
 
-</div>
+<script>
+    // --- Global Variables ---
+    let chartInstance = null;
 
+    // --- Initialization ---
+    document.addEventListener('DOMContentLoaded', () => {
+        generateCashFlowInputs();
+        toggleDemoMode();
+    });
+
+    // --- UI Logic ---
+    function toggleDemoMode() {
+        const isDemo = document.getElementById('demoMode').checked;
+        const webhookInput = document.getElementById('webhookUrl');
+        webhookInput.disabled = isDemo;
+        if(isDemo) {
+            webhookInput.placeholder = "(Disabled in Demo Mode)";
+        } else {
+            webhookInput.placeholder = "Paste your n8n Webhook URL here...";
+        }
+    }
+
+    function generateCashFlowInputs() {
+        const container = document.getElementById('cashFlowsContainer');
+        const years = parseInt(document.getElementById('years').value);
+        container.innerHTML = '';
+
+        for (let i = 1; i <= years; i++) {
+            const row = document.createElement('div');
+            row.className = "flex items-center gap-2";
+            row.innerHTML = `
+                <div class="w-16 text-sm text-slate-500 font-medium">Year ${i}</div>
+                <div class="relative flex-1">
+                    <span class="absolute left-3 top-2 text-slate-400">$</span>
+                    <input type="number" class="cf-input w-full rounded-md border-slate-300 border py-1.5 pl-7 pr-2 text-sm focus:ring-1 focus:ring-blue-500" value="0">
+                </div>
+            `;
+            container.appendChild(row);
+        }
+    }
+
+    function loadDemoData(scenario) {
+        if (scenario === 'chargepoint') {
+            document.getElementById('initialInvestment').value = 53000000; // 50M + 3M WC
+            document.getElementById('wacc').value = 11;
+            document.getElementById('years').value = 10;
+            document.getElementById('projectContext').value = "Deployment of 500 EV charging stations. Strategic goal is to capture market share in high-growth corridors. Risks include technology obsolescence and grid dependency. Terminal value includes equipment salvage and working capital recovery.";
+            
+            generateCashFlowInputs();
+            const inputs = document.querySelectorAll('.cf-input');
+            // Years 1-2: 8M
+            inputs[0].value = 8000000; inputs[1].value = 8000000;
+            // Years 3-7: 15M
+            for(let i=2; i<7; i++) inputs[i].value = 15000000;
+            // Years 8-10: 12M
+            for(let i=7; i<9; i++) inputs[i].value = 12000000;
+            // Year 10 includes terminal recovery (12M + 8M = 20M)
+            inputs[9].value = 20000000; 
+
+        } else if (scenario === 'starbucks') {
+            document.getElementById('initialInvestment').value = 12000000;
+            document.getElementById('wacc').value = 8.5;
+            document.getElementById('years').value = 10;
+            document.getElementById('projectContext').value = "New Flagship Roastery. High brand value but high operational costs. Strategic intent is brand halo effect, not just unit economics.";
+            
+            generateCashFlowInputs();
+            const inputs = document.querySelectorAll('.cf-input');
+            // Simplified cash flows for demo
+            inputs[0].value = 2000000; // Ramp up
+            for(let i=1; i<9; i++) inputs[i].value = 3500000; // Steady state
+            inputs[9].value = 6500000; // Incl terminal
+        }
+    }
+
+    // --- Financial Logic ---
+    function calculateMetrics() {
+        const initialInvestment = parseFloat(document.getElementById('initialInvestment').value);
+        const wacc = parseFloat(document.getElementById('wacc').value) / 100;
+        const cfInputs = document.querySelectorAll('.cf-input');
+        const cashFlows = Array.from(cfInputs).map(input => parseFloat(input.value) || 0);
+
+        let npv = -initialInvestment;
+        let cumulativeCash = -initialInvestment;
+        let paybackPeriod = null;
+        const chartData = [-initialInvestment];
+        const cumulativeData = [-initialInvestment];
+
+        // NPV Calculation
+        cashFlows.forEach((cf, index) => {
+            const year = index + 1;
+            const pv = cf / Math.pow(1 + wacc, year);
+            npv += pv;
+
+            // Payback Logic (Simplified)
+            cumulativeCash += cf;
+            if (cumulativeCash >= 0 && paybackPeriod === null) {
+                const prevCumulative = cumulativeCash - cf;
+                paybackPeriod = (year - 1) + (Math.abs(prevCumulative) / cf);
+            }
+
+            chartData.push(cf);
+            cumulativeData.push(cumulativeCash);
+        });
+
+        // IRR Approximation
+        let irr = 0.1; // Guess
+        // Simple Newton-Raphson implementation omitted for brevity, using simplified loop or placeholder for complex cases
+        // For this demo, we will simulate a "rough" IRR based on average return or keep it simple
+        // Using a very basic iteration for demonstration:
+        let low = -0.5, high = 1.0;
+        for(let i=0; i<100; i++) {
+            let mid = (low + high) / 2;
+            let testNpv = -initialInvestment;
+            cashFlows.forEach((cf, idx) => { testNpv += cf / Math.pow(1 + mid, idx + 1); });
+            if(testNpv > 0) low = mid; else high = mid;
+            irr = low;
+        }
+
+        return {
+            npv,
+            irr: irr * 100,
+            payback: paybackPeriod || "10+",
+            cashFlows,
+            initialInvestment,
+            wacc: wacc * 100,
+            chartData,
+            cumulativeData
+        };
+    }
+
+    // --- Main Action ---
+    async function analyzeProject() {
+        // 1. Calculate Financials
+        const metrics = calculateMetrics();
+        const context = document.getElementById('projectContext').value;
+
+        // 2. Update UI (Hard Numbers)
+        document.getElementById('displayNPV').innerText = '$' + metrics.npv.toLocaleString(undefined, {maximumFractionDigits: 0});
+        document.getElementById('displayIRR').innerText = metrics.irr.toFixed(1) + '%';
+        document.getElementById('displayWACC').innerText = metrics.wacc.toFixed(1);
+        
+        const paybackDisplay = typeof metrics.payback === 'number' ? metrics.payback.toFixed(1) + ' Yrs' : metrics.payback;
+        document.getElementById('displayPayback').innerText = paybackDisplay;
+
+        const npvVerdict = document.getElementById('npvVerdict');
+        if (metrics.npv > 0) {
+            npvVerdict.className = "text-xs font-semibold mt-2 inline-block px-2 py-1 rounded bg-green-100 text-green-700";
+            npvVerdict.innerText = "Value Creating (Accept)";
+        } else {
+            npvVerdict.className = "text-xs font-semibold mt-2 inline-block px-2 py-1 rounded bg-red-100 text-red-700";
+            npvVerdict.innerText = "Value Destroying (Reject)";
+        }
+
+        updateChart(metrics);
+
+        // 3. AI Analysis
+        document.getElementById('placeholderText').classList.add('hidden');
+        document.getElementById('aiOutput').classList.add('hidden');
+        document.getElementById('loading').classList.remove('hidden');
+        document.getElementById('aiStatus').innerText = "Processing...";
+
+        const payload = {
+            investment: metrics.initialInvestment,
+            wacc: metrics.wacc,
+            npv: metrics.npv,
+            irr: metrics.irr,
+            payback: metrics.payback,
+            context: context || "No context provided."
+        };
+
+        let aiResponse;
+
+        if (document.getElementById('demoMode').checked) {
+            // SIMULATION MODE
+            await new Promise(r => setTimeout(r, 2000)); // Fake delay
+            aiResponse = getSimulatedAIResponse(payload);
+        } else {
+            // REAL N8N MODE
+            const webhookUrl = document.getElementById('webhookUrl').value;
+            if(!webhookUrl) {
+                alert("Please enter an n8n Webhook URL or switch to Demo Mode.");
+                document.getElementById('loading').classList.add('hidden');
+                return;
+            }
+            try {
+                const response = await fetch(webhookUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                aiResponse = await response.json();
+            } catch (error) {
+                console.error(error);
+                aiResponse = { analysis: "Error connecting to n8n. Please check CORS settings and URL." };
+            }
+        }
+
+        renderAIOutput(aiResponse);
+    }
+
+    // --- Charting ---
+    function updateChart(metrics) {
+        const ctx = document.getElementById('financialChart').getContext('2d');
+        const labels = ['Start', ...metrics.cashFlows.map((_, i) => `Yr ${i+1}`)];
+        
+        if (chartInstance) chartInstance.destroy();
+
+        chartInstance = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        type: 'bar',
+                        label: 'Annual Cash Flow',
+                        data: metrics.chartData,
+                        backgroundColor: metrics.chartData.map(v => v >= 0 ? '#4ade80' : '#f87171'),
+                        borderRadius: 4
+                    },
+                    {
+                        type: 'line',
+                        label: 'Cumulative Cash Position',
+                        data: metrics.cumulativeData,
+                        borderColor: '#3b82f6',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        yAxisID: 'y'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                scales: {
+                    y: { beginAtZero: true, grid: { display: false } }
+                }
+            }
+        });
+    }
+
+    // --- Mock AI Logic (For "Working" feel without backend) ---
+    function getSimulatedAIResponse(data) {
+        const isPositive = data.npv > 0;
+        const analysis = isPositive 
+            ? `Based on the quantitative analysis, this project <strong>creates shareholder value</strong> with a positive NPV of $${data.npv.toLocaleString()}. The return of ${data.irr.toFixed(1)}% exceeds your hurdle rate of ${data.wacc}%, indicating efficient capital use.`
+            : `Quantitative analysis suggests this project <strong>destroys value</strong>. The NPV is negative ($${data.npv.toLocaleString()}), and the ${data.irr.toFixed(1)}% return fails to meet your ${data.wacc}% cost of capital.`;
+
+        const recommendation = isPositive
+            ? "Proceed with the investment, provided qualitative risks are managed."
+            : "Reject current proposal. Re-evaluate cost structure or strategic benefits.";
+
+        return {
+            analysis: analysis,
+            recommendation: recommendation,
+            risks: `analyzing context: "${data.context.substring(0, 50)}..." \n\nKey risks identified: \n1. Execution risk during the ${data.payback} year payback period.\n2. Sensitivity to WACC fluctuations.\n3. Strategic alignment checks required.`
+        };
+    }
+
+    function renderAIOutput(data) {
+        document.getElementById('loading').classList.add('hidden');
+        const outputDiv = document.getElementById('aiOutput');
+        outputDiv.classList.remove('hidden');
+        document.getElementById('aiStatus').innerText = "Complete";
+
+        // Handle both simple text return or structured JSON return from n8n
+        const analysisText = data.analysis || data.text || JSON.stringify(data);
+        const recText = data.recommendation || "";
+        const risksText = data.risks || "";
+
+        outputDiv.innerHTML = `
+            <div class="mb-4">
+                <h4 class="font-bold text-slate-800 text-sm uppercase tracking-wide mb-1">Financial Analysis</h4>
+                <p>${analysisText}</p>
+            </div>
+             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-blue-50 p-4 rounded-lg border border-blue-100">
+                    <h4 class="font-bold text-blue-800 text-sm uppercase tracking-wide mb-2"><i class="fa-solid fa-clipboard-check mr-1"></i> Recommendation</h4>
+                    <p class="text-blue-900 font-medium">${recText}</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border border-slate-100">
+                    <h4 class="font-bold text-slate-700 text-sm uppercase tracking-wide mb-2"><i class="fa-solid fa-shield-halved mr-1"></i> Risk Factors</h4>
+                    <p class="text-slate-700 text-sm whitespace-pre-line">${risksText}</p>
+                </div>
+            </div>
+        `;
+    }
+</script>
 </body>
 </html>
