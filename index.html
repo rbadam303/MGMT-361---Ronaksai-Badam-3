@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini-Project 3 & Session 10: Advanced AI Finance</title>
+    <style>
+        :root {
+            --primary-color: #0f172a; /* Dark Navy */
+            --accent-color: #2563eb; /* Royal Blue */
+            --success-color: #166534; /* Green */
+            --danger-color: #991b1b; /* Red */
+            --bg-color: #f8fafc;
+            --text-color: #334155;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        h1 { margin: 0; font-size: 2.5rem; }
+        h2 { color: var(--primary-color); border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; margin-top: 40px; }
+        h3 { color: var(--accent-color); margin-top: 30px; }
+        h4 { color: #475569; font-weight: 600; margin-bottom: 5px; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+        }
+
+        .highlight-box {
+            background-color: #eff6ff;
+            border-left: 4px solid var(--accent-color);
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        /* Timeline and Code Styling */
+        pre, code {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background-color: #1e293b;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+
+        /* Prompt Engineering Comparison Styles */
+        .prompt-comparison {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        @media(min-width: 768px) {
+            .prompt-comparison { grid-template-columns: 1fr 1fr; }
+        }
+
+        .good-prompt {
+            border: 2px solid #bbf7d0;
+            background-color: #f0fdf4;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .good-prompt h4 { color: var(--success-color); }
+
+        .bad-prompt {
+            border: 2px solid #fecaca;
+            background-color: #fef2f2;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .bad-prompt h4 { color: var(--danger-color); }
+
+        ul, ol { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+
+        .nav-toc {
+            background: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border: 1px solid #cbd5e1;
+        }
+        .nav-toc summary { font-weight: bold; cursor: pointer; color: var(--primary-color); }
+        
+        .tag {
+            display: inline-block;
+            background: #e2e8f0;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: #475569;
+        }
+        
+        .image-placeholder {
+            background-color: #e0e7ff;
+            border: 1px dashed var(--accent-color);
+            color: var(--accent-color);
+            padding: 10px;
+            text-align: center;
+            margin: 10px 0;
+            font-style: italic;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <h1>Advanced AI Finance & Capital Budgeting</h1>
+        <p>Mini-Project 3 | Session 10</p>
+    </div>
+</header>
+
+<div class="container">
+
+    <details class="nav-toc" open>
+        <summary>Table of Contents</summary>
+        <ol>
+            <li><a href="#mini-project">Mini-Project 3: Build an Advanced AI Finance Tool</a></li>
+            <li><a href="#driver-loops">DRIVER Loops for AI Integration</a></li>
+            <li><a href="#session-10">Session 10: Capital Budgeting & Investment Decisions</a></li>
+            <li><a href="#npv-concepts">Foundational Concepts: NPV & Cash Flows</a></li>
+            <li><a href="#driver-coaching">The Coaching: ChargePoint Case Study</a></li>
+            <li><a href="#starbucks-assignment">Assignment: Starbucks Cost of Capital Analysis</a></li>
+        </ol>
+    </details>
+
+    <section id="mini-project">
+        <h2>Mini-Project 3: Build an Advanced AI Finance Tool</h2>
+        <div class="card">
+            <p><strong>The Assignment:</strong> Build a more advanced AI finance tool using n8n or another platform of your choice. It should analyze, explain, and/or advise on financial decisions—using AI as the brain.</p>
+            <ul>
+                <li><strong>Timeline:</strong> One week from Session 10</li>
+                <li><strong>Submission:</strong> Video demo showing workflow (nodes, prompts, logic) and the tool in action.</li>
+                <li><strong>Note:</strong> Keep API keys private.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>What Makes This Different?</strong><br>
+                Your previous tools did calculations. This tool should:<br>
+                1. Understand context<br>
+                2. Explain complex concepts<br>
+                3. Provide personalized insights<br>
+                4. Answer "why" not just "what"
+            </div>
+        </div>
+    </section>
+
+    <section id="driver-loops">
+        <h2>DRIVER Loops for AI Integration</h2>
+        <p>Use the DRIVER framework to structure your AI development.</p>
+
+        <div class="card">
+            <h3>Loop 1: Basic AI Integration</h3>
+            <ul>
+                <li><strong>D - Discover:</strong> What financial decision needs explanation? (e.g., Risk assessment, jargon translation).</li>
+                <li><strong>R - Reason:</strong> How can AI make this smarter? (Natural language input, contextual analysis).</li>
+                <li><strong>I - Implement:</strong> Connect AI (OpenAI, Claude, Gemini) using n8n or Python. Include capabilities like:
+                    <ul>
+                        <li>External data via API calls.</li>
+                        <li>Multi-step reasoning.</li>
+                        <li>Structured outputs (JSON).</li>
+                        <li>Guardrails to prevent bad advice.</li>
+                    </ul>
+                </li>
+                <li><strong>V - Verify:</strong> Test with real scenarios. Check for hallucinations.</li>
+                <li><strong>E - Evolve:</strong> How can it be more useful?</li>
+                <li><strong>R - Reflect:</strong> What’s different about building with AI?</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Loop 2: Make It Trustworthy</h3>
+            <ul>
+                <li>Add sources/explanations for AI advice.</li>
+                <li>Build in sanity checks.</li>
+                <li>Handle edge cases gracefully.</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h3>Examples & Technical Skills</h3>
+            <p><strong>Ideas:</strong> Earnings Call Translator, Financial Health Advisor, "What would Buffett do?" Bot.</p>
+            <p><strong>New Skills to Master:</strong> API integration, Prompt engineering, JSON structured outputs, RAG (Retrieval-Augmented Generation).</p>
+        </div>
+    </section>
+
+    <section id="session-10">
+        <h2>Session 10: Capital Budgeting & Investment Decisions</h2>
+        
+        <div class="card">
+            <h3>The Financial Hook: The Billion-Dollar Decision</h3>
+            <p>You’re on Apple’s capital allocation committee. The decision: build a $2 billion advanced semiconductor facility in Texas.</p>
+            
+            <div class="image-placeholder"></div>
+            
+            <h4>Project Projections</h4>
+            <ul>
+                <li><strong>Investment:</strong> -$2B today</li>
+                <li><strong>Years 1-3:</strong> $500M annual operating cash flows (ramp-up)</li>
+                <li><strong>Years 4-8:</strong> $800M annual operating cash flows (production)</li>
+                <li><strong>Year 10:</strong> $200M facility sale value</li>
+                <li><strong>WACC:</strong> 8.5%</li>
+            </ul>
+
+            <pre>
+Timeline Visualization:
+Investment: -$2B -----> $500M -----> $500M -----> $800M -----> ... -----> $500M
+Today             Year 1      Year 2      Year 4              Year 10
+    |               |           |           |                   |
+    |<------------- Present Value Analysis ------------------>|
+            </pre>
+            <div class="image-placeholder"></div>
+        </div>
+
+        <h3>AI Learning Support: Capital Budgeting Integration</h3>
+        <p>Compare these two approaches to asking AI for help.</p>
+        
+        <div class="prompt-comparison">
+            <div class="good-prompt">
+                <h4>✅ Grade A: Professional Prompt</h4>
+                <p>“I’m studying capital budgeting as the culmination of financial analysis: TVM provides the present value mechanics, WACC gives the market-based discount rate... I want to explore the practical challenges: How do corporate finance teams handle estimation uncertainty in long-term cash flows? What systematic approaches do they use to validate their assumptions?”</p>
+                <span class="tag">Framework synthesis</span> <span class="tag">Value creation focus</span>
+            </div>
+            <div class="bad-prompt">
+                <h4>💀 Grade D: Weak Prompt</h4>
+                <p>“What is capital budgeting and how do you calculate NPV?”</p>
+                <br>
+                <p><em>Why this fails:</em> No integration thinking, mechanical focus, basic inquiry level.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="npv-concepts">
+        <h2>Foundational Concepts & Formulas</h2>
+        
+        <div class="card">
+            <h3>Net Present Value (NPV) Principle</h3>
+            <p>Accept projects where the present value of cash inflows exceeds the present value of cash outflows. This creates shareholder value.</p>
+            <div class="image-placeholder"></div>
+            
+            <h4>Decision Rules:</h4>
+            <ul>
+                <li><strong>NPV > 0:</strong> Accept (Creates value)</li>
+                <li><strong>NPV < 0:</strong> Reject (Destroys value)</li>
+                <li><strong>NPV = 0:</strong> Indifferent</li>
+            </ul>
+
+            <h4>Key Formulas</h4>
+            <p><strong>Operating Cash Flow:</strong> (Revenue - Costs) × (1 - Tax Rate) + (Depreciation × Tax Rate)</p>
+        </div>
+    </section>
+
+    <section id="driver-coaching">
+        <h2>The Coaching: DRIVER Learning Guide</h2>
+        <p><strong>Case Scenario:</strong> ChargePoint Corp evaluates a $50M EV charging network expansion.</p>
+        <div class="image-placeholder">
+
+[Image of electric vehicle charging station infrastructure]
+</div>
+
+        <div class="card">
+            <h3>D - Discover</h3>
+            <p><strong>Goal:</strong> Structure comprehensive capital budgeting analysis. Understand components: equipment, working capital, operating flows, tax effects, terminal value.</p>
+        </div>
+
+        <div class="card">
+            <h3>I - Implement (Python Code)</h3>
+            <p>Use this logic to build your calculator. Do not just copy-paste; understand the flow.</p>
+            <pre><code>
+# Basic NPV calculation for ChargePoint charging network
+initial_equipment = 50000000  # $50M charging stations
+working_capital = 3000000     # $3M additional inventory
+wacc = 0.11                   # 11% cost of capital
+salvage_value = 5000000       # $5M equipment salvage value
+
+# Cash flow projections
+cash_flows_1_2 = 8000000     # Years 1-2: Network building
+cash_flows_3_7 = 15000000    # Years 3-7: Mature operations
+cash_flows_8_10 = 12000000   # Years 8-10: Declining
+
+# Year 0: Initial investment
+total_initial_investment = initial_equipment + working_capital
+npv = -total_initial_investment
+
+# Calculate PV for each year (Simplified Loop Logic)
+# Years 1-2
+for year in range(1, 3):
+    npv += cash_flows_1_2 / (1 + wacc) ** year
+
+# Years 3-7
+for year in range(3, 8):
+    npv += cash_flows_3_7 / (1 + wacc) ** year
+
+# Years 8-10 (Review full code for terminal value logic)
+# ...
+
+print(f"Net Present Value: ${npv:,.0f}")
+            </code></pre>
+        </div>
+        
+        <div class="highlight-box">
+            <strong>Reflection:</strong> Why might a project with positive accounting profits still have a negative NPV? (Consider the cost of capital/WACC).
+        </div>
+    </section>
+
+    <section id="starbucks-assignment">
+        <h2>Assignment: Starbucks Cost of Capital Analysis</h2>
+        <div class="card">
+            <h3>Assignment Overview</h3>
+            <p>Evaluate Starbucks’ proposed flagship roastery using the DRIVER framework.</p>
+            <div class="image-placeholder"></div>
+            
+            <h4>Project Parameters</h4>
+            <ul>
+                <li><strong>Initial Investment:</strong> $12 million (depreciated straight-line over 10 years).</li>
+                <li><strong>WACC:</strong> 8.5% (Hurdle Rate).</li>
+                <li><strong>Revenues:</strong> $8M (Year 1), $11M (Years 2-5), $9M (Years 6-10).</li>
+                <li><strong>Costs:</strong> COGS 40%, Labor $2.5M, Rent $0.8M.</li>
+                <li><strong>Terminal Value:</strong> $3 million at Year 10.</li>
+            </ul>
+
+            <h4>Deliverables (Total: 100 Points)</h4>
+            <ol>
+                <li><strong>Financial Accuracy (50 pts):</strong> Correct WACC application, operating cash flows, tax shields.</li>
+                <li><strong>Technical Implementation (10 pts):</strong> Reproducible Python code.</li>
+                <li><strong>Integration (20 pts):</strong> Scenario charts and sensitivity analysis.</li>
+                <li><strong>DRIVER Framework (10 pts):</strong> Evidence of Define & Discover before implementation.</li>
+                <li><strong>Communication (10 pts):</strong> Professional video presentation.</li>
+            </ol>
+            
+            <div class="highlight-box" style="background-color: #fff1f2; border-left-color: #be123c;">
+                <strong>Critical Gate:</strong> Missing "Define & Discover" documentation before implementation results in zero credit.
+            </div>
+        </div>
+    </section>
+
+</div>
+
+</body>
+</html>
